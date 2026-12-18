@@ -21,11 +21,15 @@ func NewAddCommand(ghReleases add.GitHubReleases) *cobra.Command {
 		Short: "Add the Boilerplate template to the package manifest with an optional output folder",
 		Long: `Add the Boilerplate template to the package manifest with an optional output folder.
 The template version is fetched from the latest GitHub release in the template repository.
-Use the output folder to add the same template more than once, each with its own configuration. For example, add the app template one time for each application.`,
+Use the output folder to add the same template more than once, each with its own configuration. For example, add the app template one time for each application.
+
+Set the environment variable BASE_URL to the path of a local clone of the golden-path-boilerplate repository to read the var file from there instead of GitHub.
+BASE_URL must point at the root of the repository, not at boilerplate/terraform. The var file is read from <BASE_URL>/boilerplate/terraform/<template>/package-config-<var-file>.yml (or boilerplate/github-actions for GitHub Actions packages).
+When BASE_URL is set, the template version is not looked up on GitHub.`,
 		Example: `ok pkg add databases my-postgres-database
 ok pkg add app ecommerce-website
 ok pkg add app ecommerce-api
-BASE_URL=../boilerplate/terraform ok pkg add networking
+BASE_URL=../golden-path-boilerplate ok pkg add networking
 	`,
 		ValidArgsFunction: addTabCompletion,
 		Args:              cobra.RangeArgs(1, 2),

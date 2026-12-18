@@ -20,10 +20,15 @@ func NewInstallCommand() *cobra.Command {
 		Short: "Install or update Boilerplate packages.",
 		Long: `Install or update Boilerplate packages.
 
-` + InstallUpdateArgumentDescription,
+` + InstallUpdateArgumentDescription + `
+Set the environment variable BASE_URL to specify where package templates are downloaded from.
+BASE_URL must point at the root of the golden-path-boilerplate repository, not at boilerplate/terraform. It can be:
+- a local path, for example ../golden-path-boilerplate. Templates are read from <BASE_URL>/boilerplate/terraform/<template> (or boilerplate/github-actions for GitHub Actions packages).
+- a Git URL ending with //, for example git@github.com:oslokommune/golden-path-boilerplate.git// (the default). The package's ref is appended as ?ref=<ref>.
+`,
 		Example: `ok pkg install networking
 ok pkg install networking my-app
-BASE_URL=../boilerplate/terraform ok pkg install networking my-app
+BASE_URL=../golden-path-boilerplate ok pkg install networking my-app
 `,
 		ValidArgsFunction: installTabCompletion,
 		SilenceErrors:     true,
